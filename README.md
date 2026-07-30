@@ -1,139 +1,178 @@
-# 🍜 Foojo — Food App
+<div align="center">
 
-> A Flutter food app that combines menu browsing with community meal suggestions, built as a hands-on practice project for local storage in Flutter.
+# 🍜 Foojo
 
----
+### A modern Flutter food application built with Provider, SQLite, and secure local storage.
 
-## About
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+[![Provider](https://img.shields.io/badge/Provider-State%20Management-blue?style=for-the-badge)](https://pub.dev/packages/provider)
+[![SQLite](https://img.shields.io/badge/SQLite-sqflite-green?style=for-the-badge)](https://pub.dev/packages/sqflite)
 
-Foojo started as a UI/UX Figma design for a food browsing app, then evolved into a full Flutter project with a community twist — users can browse a curated menu of pizzas and burgers, and also suggest their own meals. The app was built intentionally as a **local-storage playground** to practice three different Flutter storage solutions in one real project.
+*A Flutter application that combines food browsing, local persistence, and modern state management.*
 
----
-
-## Features
-
-- 🍕 **Menu browsing** — Browse Pizza House & Burger Hub categories with a dedicated search screen
-- ➕ **Meal suggestions** — Add up to 4 custom meals with image URL, name, and rating
-- 🔐 **Secure login** — Email & password stored with `flutter_secure_storage`
-- 🌗 **Dark / Light theme** — Theme preference persisted via `SharedPreferences`
-- 📡 **Network images** — `CachedNetworkImage` with loading indicator and fallback error widget
-- 🗃️ **Local database** — SQLite via `sqflite` for full CRUD on meal suggestions
+</div>
 
 ---
 
-## Storage Architecture
+# 📖 Table of Contents
+
+- Overview
+- Features
+- Screenshots
+- Tech Stack
+- Project Structure
+- Getting Started
+- Storage Architecture
+- Key Learnings
+- Author
+
+---
+
+# 🔍 Overview
+
+Foojo is a Flutter food application developed to practice building production-style mobile applications using multiple local storage solutions and Provider state management.
+
+The project focuses on creating a realistic user experience while exploring different Flutter concepts including authentication, navigation, persistent storage, and theme management.
+
+---
+
+# 🚀 Features
+
+| Feature | Description |
+|----------|-------------|
+| 🍕 Menu Browsing | Browse Pizza House & Burger Hub meals |
+| 🔍 Search | Search meals by name |
+| ➕ Community Meals | Add custom meals using SQLite |
+| 🔐 Secure Authentication | Login credentials stored securely using flutter_secure_storage |
+| 🌙 Theme Management | Light & Dark mode using Provider + SharedPreferences |
+| 👤 User State | User information managed globally with Provider |
+| 🚀 Smart App Flow | First launch and returning users follow different navigation flows |
+| 💾 Local Storage | SQLite, SharedPreferences, and Secure Storage |
+| 🖼 Cached Images | CachedNetworkImage with loading and error states |
+
+---
+
+# 🛠 Tech Stack
+
+- Flutter
+- Dart
+- Provider
+- GoRouter
+- SQLite (sqflite)
+- SharedPreferences
+- flutter_secure_storage
+- CachedNetworkImage
+- flutter_screenutil
+
+---
+
+# 🗄 Storage Architecture
 
 | Storage | Purpose |
-|---|---|
-| `flutter_secure_storage` | Email & password credentials |
-| `SharedPreferences` | Dark / light theme toggle |
-| `sqflite` (SQLite) | MealModel persistence (max 4 meals) |
+|----------|----------|
+| flutter_secure_storage | Login credentials |
+| SharedPreferences | Theme & first launch state |
+| SQLite | Community meals |
 
 ---
 
-## Screens & Routes
+# 📂 Project Structure
 
-| Screen | Route |
-|---|---|
-| Splash | `/splash` |
-| Login | `/login` |
-| Home | `/home` |
-| Search (Pizza / Burger) | `/search` |
-| Meals Home | `/meals` |
-| Add Meal | `/add-meal` |
-| Food Detail | `/detail` |
-
-Navigation is handled by **GoRouter** with a centralized `RouterGenerator` and `AppRoutes` constants class.
-
----
-
-## Project Structure
-
-```
+```text
 lib/
 ├── core/
-│   ├── styles/          # app_colors, app_text_style, app_themes
-│   ├── widgets/         # food_item, customize_main_categories
+│   ├── database/
+│   ├── styles/
+│   ├── providers/
+│   ├── widgets/
 │   └── extensions.dart
+│
 ├── features/
 │   ├── data/
-│   │   ├── models/      # meal_model.dart
-│   │   ├── dbHelper/    # dbhelper.dart (sqflite singleton)
-│   │   └── app_services/ # shared_prefs, secure_storage
-│   └── screens/         # home, meals, search, detail, add_meal, login, splash
+│   │   ├── models/
+│   │   ├── dbHelper/
+│   │   └── app_services/
+│   │
+│   └── screens/
+│       ├── splash/
+│       ├── onboarding/
+│       ├── login/
+│       ├── register/
+│       ├── home/
+│       ├── meals/
+│       ├── search/
+│       └── payment/
+│
 ├── routing/
-│   ├── router_generator.dart
-│   └── app_routes.dart
+│
 └── main.dart
 ```
 
 ---
 
-## Dependencies
-
-```yaml
-dependencies:
-  go_router: ^17.2.0
-  sqflite: ^2.4.2
-  path: ^1.9.1
-  shared_preferences: ^2.5.5
-  flutter_secure_storage: ^10.0.0
-  cached_network_image: ^3.4.1
-  flutter_screenutil: ^5.9.3
-  google_fonts: ^8.0.2
-  flutter_svg: ^2.2.4
-  carousel_slider: ^5.1.2
-  dots_indicator: ^4.0.1
-  pin_code_fields: ^9.3.0
-  cupertino_icons: ^1.0.8
-```
-
----
-
-## Screenshots
+# 📸 Screenshots
 
 | Login | Register | Home | Search |
-|---|---|---|---|
+|-------|----------|------|--------|
 | <img src="assets/images/readme/login.jpg" width="180"/> | <img src="assets/images/readme/register.jpg" width="180"/> | <img src="assets/images/readme/homescreen.jpg" width="180"/> | <img src="assets/images/readme/searchFood.jpg" width="180"/> |
 
-| Meals Home | Payment Method |
-|---|---|
+| Meals | Payment |
+|--------|----------|
 | <img src="assets/images/readme/mealsHome.jpg" width="180"/> | <img src="assets/images/readme/paymentMethod.jpg" width="180"/> |
 
 ---
 
-## Getting Started
+# 🏁 Getting Started
 
 ```bash
-# Clone the repo
 git clone https://github.com/YoussefNasr2005/foojo_app.git
+
 cd foojo_app
 
-# Install dependencies
 flutter pub get
 
-# Run the app
 flutter run
 ```
 
-> Requires Flutter SDK `^3.11.1`
+---
+
+# 🧠 Key Learnings
+
+This project provided hands-on experience with:
+
+- Provider state management
+- SQLite CRUD operations
+- Repository-style local data handling
+- SharedPreferences
+- flutter_secure_storage
+- GoRouter navigation
+- App lifecycle and startup flow
+- CachedNetworkImage
+- CustomPainter
+- Responsive UI using flutter_screenutil
+- Code optimization using const constructors
+- Safe BuildContext usage in asynchronous operations
 
 ---
 
-## What I Practiced
+# 📈 Version 2 Improvements
 
-- **GoRouter** navigation with named routes and typed `extra` parameters
-- **SQLite** schema design, singleton pattern, and `fromMap` / `toMap` serialization
-- **Three storage layers** in one app — each for a different use case
-- **CustomPainter** for splash screen and login screen decorative elements
-- **Theme system** with explicit `ColorScheme` for both light and dark modes
-- **CachedNetworkImage** with graceful error and loading states
+- ✅ Introduced Provider for Theme Management.
+- ✅ Introduced Provider for User State Management.
+- ✅ Redesigned application startup flow.
+- ✅ First-time users now follow Registration → Splash → Onboarding.
+- ✅ Returning users are taken directly to Home.
+- ✅ Added const constructors where possible.
+- ✅ Fixed BuildContext asynchronous warnings.
+- ✅ General code cleanup and performance improvements.
 
 ---
 
-## Author
+# 👨‍💻 Author
 
-**Youssef Nasr** · BIS Student · Flutter Developer · NTI UI/UX Certified
+**Youssef Nasr**
+
+Flutter Developer passionate about building clean, scalable, and user-friendly mobile applications.
 
 [![GitHub](https://img.shields.io/badge/GitHub-YoussefNasr2005-181717?style=flat&logo=github)](https://github.com/YoussefNasr2005)
-
