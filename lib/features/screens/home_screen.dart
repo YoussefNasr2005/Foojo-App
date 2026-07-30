@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:foojo_app/features/data/SecureStorage/secure_storage.dart';
+import 'package:foojo_app/features/data/app_services/app_sharedpreferences.dart';
+import 'package:foojo_app/features/screens/authentication/provider/theme_provider.dart';
+import 'package:foojo_app/features/screens/authentication/provider/user_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:foojo_app/core/extensions.dart';
 import 'package:foojo_app/core/styles/app_colors.dart';
 import 'package:foojo_app/core/styles/app_text_style.dart';
 import 'package:foojo_app/core/widgets/customize_main_categories.dart';
-import 'package:foojo_app/features/data/app_services/app_sharedpreferences.dart';
 import 'package:foojo_app/routing/app_routes.dart';
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,9 +26,28 @@ class _HomeScreenState extends State<HomeScreen> {
     {'title': 'Fries', 'picture': 'assets/images/potato.png'},
   ];
   bool isPizza = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUser();
+  }
+
+  void _loadUser() async {
+    await AppSharedPrefs.setFirstTimeFalse();
+    final userInfo = await SecureStorage.getUserModel();
+
+    if (!mounted || userInfo == null) return;
+
+    context.read<UserProvider>().updateUserData(
+      userName: userInfo.name,
+      userEmail: userInfo.email,
+      userPassWord: userInfo.pass,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final name = GoRouterState.of(context).extra as String? ?? 'jo';
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -40,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: 'Hey $name ',
+                        text: 'Hey ${context.watch<UserProvider>().userName} ',
                         style: AppTextStyle.blackRegular14C12.copyWith(
                           fontSize: 16.sp,
                           color: context.colors.shadow,
@@ -77,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: context.colors.shadow,
                       ),
                     ),
-                    Spacer(),
+                  const  Spacer(),
                     TextButton(
                       onPressed: () => GoRouter.of(
                         context,
@@ -123,16 +146,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildTopSection() {
+    final provider = context.watch<ThemeProvider>();
     return Row(
       children: [
         Container(
           height: 45.w,
           width: 45.w,
           decoration: BoxDecoration(
-            color: Color(0xffECF0F4),
+            color:const Color(0xffECF0F4),
             borderRadius: BorderRadius.circular(45),
           ),
-          child: Icon(Icons.sort, color: Colors.black),
+          child:const Icon(Icons.sort, color: Colors.black),
         ),
         SizedBox(width: 18.w),
         Column(
@@ -154,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        Spacer(),
+       const Spacer(),
         Container(
           height: 45.w,
           width: 45.w,
@@ -162,22 +186,17 @@ class _HomeScreenState extends State<HomeScreen> {
             color: AppColors.primaryColor,
             borderRadius: BorderRadius.circular(45),
           ),
+
           child: IconButton(
             onPressed: () async {
-              final isDarkMode = AppSharedPrefs.isDarkTheme();
-              await AppSharedPrefs.setIsDarkTheme(!isDarkMode);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    'The theme will change after restarting the app',
-                    style: AppTextStyle.whiteRegular14.copyWith(
-                      color: AppColors.primaryColor,
-                    ),
-                  ),
-                ),
-              );
+              context.read<ThemeProvider>().toggleTheme();
             },
-            icon: Icon(Icons.dark_mode),
+            icon: Icon(
+              provider.themeMode == ThemeMode.dark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+
             color: AppColors.whiteColor,
           ),
         ),
@@ -192,13 +211,13 @@ class _HomeScreenState extends State<HomeScreen> {
           height: 45.w,
           width: 45.w,
           decoration: BoxDecoration(
-            color: Color(0xffECF0F4),
+            color: const Color(0xffECF0F4),
             borderRadius: BorderRadius.circular(45),
           ),
           child: IconButton(
             onPressed: () =>
                 GoRouter.of(context).pushReplacementNamed(AppRoutes.mealsHome),
-            icon: Icon(Icons.add_circle_outline),
+            icon:const Icon(Icons.add_circle_outline),
             color: Colors.black,
           ),
         ),
@@ -230,7 +249,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () =>
           GoRouter.of(context).pushNamed(AppRoutes.searchFood, extra: true),
-      child: CustomizeMainCategories(
+      child:const CustomizeMainCategories(
         imageAsset: 'assets/images/mainPizza.png',
         categoryName: 'Pizza House',
         itemTypes: 'Pepperoni - Mushroom - Hawaiian - Wingsn',
@@ -242,7 +261,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () =>
           GoRouter.of(context).pushNamed(AppRoutes.searchFood, extra: false),
-      child: CustomizeMainCategories(
+      child:const CustomizeMainCategories(
         imageAsset: 'assets/images/burger.png',
         categoryName: 'Burger Hub',
         itemTypes: 'Beef - Chicken - Cheese - BBQ - Crispy',

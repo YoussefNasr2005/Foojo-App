@@ -30,7 +30,7 @@ class _PlaceOrderState extends State<PlaceOrder> {
 
   @override
   Widget build(BuildContext context) {
-    String totalPrice = GoRouterState.of(context).extra as String? ?? "";
+    String totalPrice = GoRouterState.of(context).extra as String? ?? '';
     return Scaffold(
       backgroundColor: Colors.blueGrey.shade100,
       appBar: AppBar(

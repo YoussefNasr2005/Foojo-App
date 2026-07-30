@@ -36,7 +36,7 @@ class LocationAccess2 extends StatelessWidget {
                   children: [
                     Icon(Icons.location_searching_rounded, size: 25.sp),
                     SizedBox(width: 4.w),
-                    Text('Access Now'),
+                    const Text('Access Now'),
                   ],
                 ),
               ),
@@ -54,7 +54,7 @@ class LocationAccess2 extends StatelessWidget {
                     borderRadius: BorderRadiusGeometry.circular(16),
                   ),
                 ),
-                child: Text('Not Now, continue to app'),
+                child:const Text('Not Now, continue to app'),
               ),
 
               SizedBox(height: 35.h),

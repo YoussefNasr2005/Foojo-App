@@ -103,8 +103,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                     });
                   },
                   icon: isObscure
-                      ? Icon(Icons.visibility_off)
-                      : Icon(Icons.visibility),
+                      ? const Icon(Icons.visibility_off)
+                      : const Icon(Icons.visibility),
                 )
               : widget.suffixIcon,
           prefixIcon: widget.prefixIcon,

@@ -67,7 +67,7 @@ class _FoodDetailesState extends State<FoodDetailes> {
                     ),
                   ),
                 ),
-                SizedBox(height: 10),
+               const SizedBox(height: 10),
                 Wrap(
                   spacing: 10,
                   runSpacing: 10,
@@ -106,7 +106,7 @@ class _FoodDetailesState extends State<FoodDetailes> {
                   ),
                 ),
 
-                SizedBox(height: 10),
+               const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: List.generate(foodSize.length, (index) {

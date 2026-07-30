@@ -25,7 +25,7 @@ class Mask extends StatelessWidget {
                 width: 150,
                 child: SvgPicture.asset(
                   'assets/icons/mask.svg',
-                  colorFilter: ColorFilter.mode(
+                  colorFilter:const ColorFilter.mode(
                     Colors.deepOrange,
                     BlendMode.srcIn,
                   ),
@@ -48,7 +48,7 @@ class Mask extends StatelessWidget {
           ),
           Positioned(
             child: Padding(
-              padding: EdgeInsets.only(top: 10, left: 10),
+              padding:const EdgeInsets.only(top: 10, left: 10),
               child: Column(
                 children: [
                   TopFeatures(

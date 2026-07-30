@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foojo_app/features/data/app_services/app_sharedpreferences.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:foojo_app/core/styles/app_colors.dart';
@@ -13,7 +14,6 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
-  late String _userName;
   late AnimationController _logoController;
   late AnimationController _iconController;
   late AnimationController _glowController;
@@ -75,10 +75,7 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _userName = GoRouterState.of(context).extra as String? ?? '';
-      _startAnimations();
-    });
+    _startAnimations();
   }
 
   Future<void> _startAnimations() async {
@@ -93,11 +90,10 @@ class _SplashScreenState extends State<SplashScreen>
 
     await Future.delayed(const Duration(milliseconds: 2500));
 
-    if (mounted) {
-      GoRouter.of(
-        context,
-      ).pushReplacementNamed(AppRoutes.homeScreen, extra: _userName);
-    }
+    if (!mounted) return;
+    AppSharedPrefs.isFirstTime()
+        ? GoRouter.of(context).pushReplacementNamed(AppRoutes.onBoardingScreen)
+        : GoRouter.of(context).pushReplacementNamed(AppRoutes.homeScreen);
   }
 
   @override
@@ -112,7 +108,6 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // نفس الـ colors من AppThemes بتاعك بالظبط
     final bgColor = isDark ? const Color(0xFF0A0A0A) : Colors.white;
     final textColor = isDark
         ? const Color(0xFFF5F5F5)
@@ -128,7 +123,7 @@ class _SplashScreenState extends State<SplashScreen>
       backgroundColor: bgColor,
       body: Stack(
         children: [
-          // Background glow — بيستخدم primaryColor من AppColors
+          // Background glow
           Positioned(
             bottom: -20,
             left: 0,
@@ -162,22 +157,20 @@ class _SplashScreenState extends State<SplashScreen>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Logo row
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             _LogoLetter(text: 'F', color: textColor),
-                            _LogoLetter(
+                           const _LogoLetter(
                               text: 'o',
                               color: AppColors.primaryColor,
                             ),
-                            // Bowl icon بيحل محل الـ 'o' التانية
                             Transform.rotate(
                               angle: _iconRotation.value,
                               child: Transform.scale(
                                 scale: _iconScale.value,
-                                child: _BowlIcon(
+                                child: const _BowlIcon(
                                   primaryColor: AppColors.primaryColor,
                                 ),
                               ),
@@ -187,7 +180,6 @@ class _SplashScreenState extends State<SplashScreen>
                           ],
                         ),
                         const SizedBox(height: 14),
-                        // Tagline
                         Opacity(
                           opacity: _taglineOpacity.value,
                           child: Text(
@@ -236,7 +228,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-// ─── Logo Letter ─────────────────────────────────────────────────────────────
+// ─── Logo Letter ──────────────────────────────────────────────────────────────
 
 class _LogoLetter extends StatelessWidget {
   final String text;
@@ -246,7 +238,6 @@ class _LogoLetter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // نستخدم GoogleFonts.inter زي باقي الـ app
     return Text(
       text,
       style: GoogleFonts.inter(
@@ -291,7 +282,6 @@ class _BowlPainter extends CustomPainter {
     final cx = size.width / 2;
     final cy = size.height * 0.58;
 
-    // Top ellipse
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(cx, cy),
@@ -301,7 +291,6 @@ class _BowlPainter extends CustomPainter {
       Paint()..color = primaryColor,
     );
 
-    // Bottom half
     canvas.drawPath(
       Path()
         ..moveTo(cx - size.width * 0.45, cy)
@@ -321,7 +310,6 @@ class _BowlPainter extends CustomPainter {
       Paint()..color = darkColor,
     );
 
-    // Rim
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(cx, cy),
@@ -331,7 +319,6 @@ class _BowlPainter extends CustomPainter {
       Paint()..color = primaryColor,
     );
 
-    // Leaf
     canvas.drawPath(
       Path()
         ..moveTo(cx - size.width * 0.1, cy - size.height * 0.22)
@@ -348,7 +335,6 @@ class _BowlPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // Highlight
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(cx - size.width * 0.18, cy - size.height * 0.05),

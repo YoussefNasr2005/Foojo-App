@@ -9,6 +9,7 @@ import 'package:foojo_app/core/styles/app_text_style.dart';
 import 'package:foojo_app/core/widgets/app_buttons.dart';
 import 'package:foojo_app/core/widgets/custom_textfield.dart';
 import 'package:foojo_app/features/data/SecureStorage/secure_storage.dart';
+import 'package:foojo_app/features/data/app_services/app_sharedpreferences.dart';
 import 'package:foojo_app/features/screens/authentication/widgets/or_login_with.dart';
 import 'package:foojo_app/features/screens/authentication/widgets/social_links.dart';
 import 'package:foojo_app/routing/app_routes.dart';
@@ -21,15 +22,12 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  late TextEditingController controllerName;
   late TextEditingController controllerEmail;
   late TextEditingController controllerPass;
-  late TextEditingController controllerPass2;
 
   @override
   void initState() {
     super.initState();
-
     controllerEmail = TextEditingController();
     controllerPass = TextEditingController();
   }
@@ -42,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   final _formkey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -159,14 +158,27 @@ class _LoginScreenState extends State<LoginScreen> {
             AppButtons(
               buttonText: 'Login',
               onPressed: () async {
+                GoRouter.of(context).pushReplacementNamed(AppRoutes.homeScreen);
                 if (_formkey.currentState!.validate()) {
                   final savedEmail = await SecureStorage.getEmail();
                   final savedPassword = await SecureStorage.getPassword();
+
+                  if (!mounted) return;
+
                   if (savedEmail == controllerEmail.text.trim() &&
                       savedPassword == controllerPass.text.trim()) {
-                    GoRouter.of(
-                      context,
-                    ).pushReplacementNamed(AppRoutes.splashScreen);
+                    final isFirstTime = AppSharedPrefs.isFirstTime();
+
+                    if (isFirstTime) {
+                      if (!mounted) return;
+                      GoRouter.of(
+                        context,
+                      ).pushReplacementNamed(AppRoutes.splashScreen);
+                    } else {
+                      GoRouter.of(
+                        context,
+                      ).pushReplacementNamed(AppRoutes.homeScreen);
+                    }
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
@@ -220,7 +232,6 @@ class _LoginScreenState extends State<LoginScreen> {
             color: AppColors.primaryColor,
             borderRadius: BorderRadius.circular(10),
           ),
-
           child: Text('Forgot Password', style: AppTextStyle.whiteRegular14),
         ),
       ),

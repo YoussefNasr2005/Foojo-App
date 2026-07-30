@@ -64,7 +64,7 @@ class _AddMealState extends State<AddMeal> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(height: 20.h),
-                    Text('Meal Name'),
+                    const Text('Meal Name'),
                     SizedBox(height: 8.h),
                     CustomTextFormField(
                       controller: mealNameController,
@@ -81,16 +81,16 @@ class _AddMealState extends State<AddMeal> {
                       hintText: 'Breakfast',
                     ),
                     SizedBox(height: 16.h),
-                    Text('Image URL'),
+                    const Text('Image URL'),
                     SizedBox(height: 8.h),
                     CustomTextFormField(
                       validator: (val) {
                         if (val == null || val.trim().isEmpty) {
-                          return "Image URL is required";
+                          return 'Image URL is required';
                         }
                         final uri = Uri.tryParse(val.trim());
                         if (uri == null || !uri.isAbsolute) {
-                          return "Please enter a valid URL";
+                          return 'Please enter a valid URL';
                         }
                         return null;
                       },
@@ -100,18 +100,18 @@ class _AddMealState extends State<AddMeal> {
                       hintText: 'https://food.com-meal',
                     ),
                     SizedBox(height: 16.h),
-                    Text('Rate'),
+                    const Text('Rate'),
                     SizedBox(height: 8.h),
                     CustomTextFormField(
                       inputType: TextInputType.number,
                       controller: rateController,
                       validator: (val) {
                         if (val == null || val.trim().isEmpty) {
-                          return "please enter the rating";
+                          return 'please enter the rating';
                         }
                         final rate = double.tryParse(val.trim());
                         if (rate == null) {
-                          return "Rating must be a number";
+                          return 'Rating must be a number';
                         }
                         if (rate < 0 || rate > 5) {
                           return 'Rating must be between 0 -> 5';
@@ -123,17 +123,17 @@ class _AddMealState extends State<AddMeal> {
                       hintText: '3.5 -> (5)',
                     ),
                     SizedBox(height: 8.h),
-                    Text('Description'),
+                    const Text('Description'),
                     SizedBox(height: 8.h),
                     CustomTextFormField(
                       maxLines: 2,
                       controller: descriptionController,
                       validator: (val) {
                         if (val == null || val.isEmpty) {
-                          return "Description is required";
+                          return 'Description is required';
                         }
                         if (val.length < 5) {
-                          return "Description is too short";
+                          return 'Description is too short';
                         }
                         return null;
                       },
@@ -147,6 +147,9 @@ class _AddMealState extends State<AddMeal> {
                       onPressed: () async {
                         if (_key.currentState!.validate()) {
                           setState(() => isLoading = true);
+                          final router = GoRouter.of(context);
+                          final messenger = ScaffoldMessenger.of(context);
+
                           try {
                             final meal = MealModel(
                               mealName: mealNameController.text.trim(),
@@ -159,18 +162,14 @@ class _AddMealState extends State<AddMeal> {
 
                             await dbhelper.insertMeal(meal);
 
-                            if (mounted) {
-                              GoRouter.of(
-                                context,
-                              ).pushReplacement(AppRoutes.mealsHome);
-                            }
+                            if (!mounted) return;
+                            router.pushReplacement(AppRoutes.mealsHome);
                           } catch (e) {
-                            if (mounted) {
-                              setState(() => isLoading = false);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Error: $e')),
-                              );
-                            }
+                            if (!mounted) return;
+                            setState(() => isLoading = false);
+                            messenger.showSnackBar(
+                              SnackBar(content: Text('Error: $e')),
+                            );
                           }
                         }
                       },
@@ -182,10 +181,8 @@ class _AddMealState extends State<AddMeal> {
             ),
           ),
           if (isLoading)
-            Container(
-              child: Center(
-                child: CircularProgressIndicator(color: AppColors.primaryColor),
-              ),
+            const Center(
+              child: CircularProgressIndicator(color: AppColors.primaryColor),
             ),
         ],
       ),

@@ -37,7 +37,7 @@ class LocationAccess extends StatelessWidget {
                   children: [
                     Icon(Icons.location_searching_rounded, size: 25.sp),
                     SizedBox(width: 10.w),
-                    Text('Access Location'),
+                  const  Text('Access Location'),
                   ],
                 ),
               ),

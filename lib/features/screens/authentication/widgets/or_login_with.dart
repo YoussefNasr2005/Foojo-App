@@ -14,7 +14,7 @@ class OrLoginWithWidet extends StatelessWidget {
       children: [
         SizedBox(
           width: 100.w,
-          child: Divider(color: AppColors.primaryColor, thickness: 2),
+          child:const Divider(color: AppColors.primaryColor, thickness: 2),
         ),
         SizedBox(width: 12.w),
         Text(
@@ -26,7 +26,7 @@ class OrLoginWithWidet extends StatelessWidget {
         SizedBox(width: 12.w),
         SizedBox(
           width: 100.w,
-          child: Divider(color: AppColors.primaryColor, thickness: 2),
+          child:const Divider(color: AppColors.primaryColor, thickness: 2),
         ),
       ],
     );

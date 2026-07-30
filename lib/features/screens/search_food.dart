@@ -158,7 +158,7 @@ class _SearchFoodState extends State<SearchFood> {
                     height: 55.h,
                     child: CustomTextFormField(
                       controller: controller,
-                      prefixIcon: Icon(Icons.search),
+                      prefixIcon: const Icon(Icons.search),
                       isPassword: false,
                       isName: false,
                       hintText: isPizza
@@ -178,7 +178,7 @@ class _SearchFoodState extends State<SearchFood> {
                           child: Column(
                             children: [
                               ClipRRect(
-                                borderRadius: BorderRadiusGeometry.only(
+                                borderRadius:const BorderRadiusGeometry.only(
                                   topLeft: Radius.circular(15),
                                   topRight: Radius.circular(15),
                                 ),

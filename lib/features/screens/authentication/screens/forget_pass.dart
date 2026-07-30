@@ -40,7 +40,7 @@ class _LoginScreenState extends State<ForgetPass> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Mask(
+             const Mask(
                 title: 'Forgot Password',
                 description: 'Enter your email address to continue',
               ),
@@ -63,7 +63,7 @@ class _LoginScreenState extends State<ForgetPass> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: Colors.grey.shade800,
-              borderRadius: BorderRadius.only(
+              borderRadius:const BorderRadius.only(
                 topLeft: Radius.circular(50),
                 topRight: Radius.circular(50),
               ),
@@ -90,7 +90,7 @@ class _LoginScreenState extends State<ForgetPass> {
                     isPassword: false,
                     width: 400,
                   ),
-                  Spacer(),
+                const  Spacer(),
                   AppButtons(
                     buttonText: 'Send Code',
                     onPressed: () {

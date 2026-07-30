@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:foojo_app/core/app_assets/app_assets.dart';
 import 'package:foojo_app/core/styles/app_colors.dart';
 import 'package:foojo_app/core/styles/app_text_style.dart';
-import 'package:foojo_app/features/data/app_services/app_sharedpreferences.dart';
 import 'package:foojo_app/routing/app_routes.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -18,45 +16,36 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      bool isFirstTime = AppSharedPrefs.isFirstTime();
-      log(isFirstTime.toString());
-      if (!isFirstTime) {
-        GoRouter.of(context).pushReplacementNamed(AppRoutes.splashScreen);
-      }
-    });
-  }
-
-  List<String> titles = [
-    "Discover New Meals Easily",
-    "Save Your Favorite Meals",
-    "Top Requested Meals Join Our Menu",
+  final List<String> titles = [
+    'Discover New Meals Easily',
+    'Save Your Favorite Meals',
+    'Top Requested Meals Join Our Menu',
   ];
 
-  List<String> descriptions = [
-    "Explore a variety of delicious meals from different sources",
-    "Save meals you like and keep them for later",
-    "Meals that get the most interest will be added to our main menu in the future",
+  final List<String> descriptions = [
+    'Explore a variety of delicious meals from different sources',
+    'Save meals you like and keep them for later',
+    'Meals that get the most interest will be added to our main menu in the future',
   ];
 
   double currentIndex = 0;
-  CarouselSliderController carouselSliderController =
+  final CarouselSliderController carouselSliderController =
       CarouselSliderController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-          Image.asset(AppAssets.onBoardingImage),
+          Positioned.fill(
+            child: Image.asset(AppAssets.onBoardingImage, fit: BoxFit.cover),
+          ),
           Positioned(
             bottom: 40.w,
             left: 32.w,
+            right: 32.w,
             child: Container(
-              height: 400.h,
-              width: 311.w,
+              height: 380.h,
               decoration: BoxDecoration(
                 color: AppColors.primaryColor.withValues(alpha: .9),
                 borderRadius: BorderRadius.circular(48),
@@ -65,95 +54,100 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 19.h),
                 child: Column(
                   children: [
-                    CarouselSlider(
-                      carouselController: carouselSliderController,
-                      options: CarouselOptions(
-                        onPageChanged: (index, reason) {
-                          setState(() {
-                            currentIndex = index.toDouble();
-                          });
-                        },
-                        height: 300.h,
-                        viewportFraction: 0.9,
-                        enlargeCenterPage: true,
-                      ),
-                      items: List.generate(titles.length, (index) {
-                        return Builder(
-                          builder: (BuildContext context) {
-                            return Column(
-                              children: [
-                                SizedBox(
-                                  width: 252.w,
-                                  child: Text(
+                    Expanded(
+                      child: CarouselSlider(
+                        carouselController: carouselSliderController,
+                        options: CarouselOptions(
+                          onPageChanged: (index, reason) {
+                            setState(() {
+                              currentIndex = index.toDouble();
+                            });
+                          },
+                          height: double.infinity,
+                          viewportFraction: 1.0,
+                          enableInfiniteScroll: false,
+                        ),
+                        items: List.generate(titles.length, (index) {
+                          return Builder(
+                            builder: (BuildContext context) {
+                              return Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
                                     titles[index],
                                     style: AppTextStyle.whiteSemiBold32,
                                     textAlign: TextAlign.center,
                                   ),
-                                ),
-                                SizedBox(height: 16.h),
-                                Text(
-                                  descriptions[index],
-                                  style: AppTextStyle.blackRegular14C12
-                                      .copyWith(color: AppColors.whiteColor),
-                                  textAlign: TextAlign.center,
-                                ),
-                                SizedBox(height: 36.h),
-                                DotsIndicator(
-                                  onTap: (index) {
-                                    carouselSliderController.animateToPage(
-                                      index,
-                                    );
-                                    setState(() {});
-                                  },
-                                  dotsCount: titles.length,
-                                  position: currentIndex,
-                                  decorator: DotsDecorator(
-                                    size: const Size(26, 6),
-                                    activeSize: const Size(26, 6),
-                                    activeColor: AppColors.whiteColor,
-                                    color: Color(0xffC2C2C2),
-                                    activeShape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(5.0),
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(5.0),
+                                  SizedBox(height: 16.h),
+                                  Text(
+                                    descriptions[index],
+                                    style: AppTextStyle.blackRegular14C12
+                                        .copyWith(color: AppColors.whiteColor),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(height: 24.h),
+                                  DotsIndicator(
+                                    onTap: (index) {
+                                      carouselSliderController.animateToPage(
+                                        index,
+                                      );
+                                      setState(() {});
+                                    },
+                                    dotsCount: titles.length,
+                                    position: currentIndex,
+                                    decorator: DotsDecorator(
+                                      size: const Size(26, 6),
+                                      activeSize: const Size(26, 6),
+                                      activeColor: AppColors.whiteColor,
+                                      color: const Color(0xffC2C2C2),
+                                      activeShape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          5.0,
+                                        ),
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          5.0,
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                ),
-                                // SizedBox(height: 4.h),
-                              ],
-                            );
-                          },
-                        );
-                      }).toList(),
+                                ],
+                              );
+                            },
+                          );
+                        }).toList(),
+                      ),
                     ),
-                    Spacer(),
+
+                    SizedBox(height: 12.h),
+
                     currentIndex == 2
                         ? GestureDetector(
                             onTap: () => GoRouter.of(
                               context,
-                            ).pushReplacementNamed(AppRoutes.locationAccess),
+                            ).pushReplacementNamed(AppRoutes.homeScreen),
                             child: Container(
-                              height: 62.w,
-                              width: 62.w,
+                              height: 56.w,
+                              width: 56.w,
                               decoration: BoxDecoration(
                                 color: AppColors.whiteColor,
                                 borderRadius: BorderRadius.circular(84.sp),
                               ),
                               child: Icon(
                                 Icons.arrow_forward,
-                                size: 30.sp,
+                                size: 28.sp,
                                 color: AppColors.primaryColor,
                               ),
                             ),
                           )
                         : Row(
-                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               TextButton(
                                 onPressed: () {
                                   GoRouter.of(context).pushReplacementNamed(
-                                    AppRoutes.locationAccess,
+                                    AppRoutes.homeScreen,
                                   );
                                 },
                                 child: Text(
@@ -161,7 +155,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   style: AppTextStyle.whiteRegular14,
                                 ),
                               ),
-                              SizedBox(width: 98.w),
                               TextButton(
                                 onPressed: () {
                                   if (currentIndex <= 1) {
@@ -178,6 +171,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                             ],
                           ),
+                    SizedBox(height: 8.h),
                   ],
                 ),
               ),

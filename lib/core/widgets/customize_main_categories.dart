@@ -10,7 +10,7 @@ class CustomizeMainCategories extends StatefulWidget {
     required this.imageAsset,
     required this.categoryName,
     required this.itemTypes,
-    // required this.itemDetails, فيما بعد لما تخصص داتا لكل كاتيجوري
+  
   });
   final String imageAsset, categoryName, itemTypes;
 
@@ -43,13 +43,13 @@ class _CustomizeMainCategoriesState extends State<CustomizeMainCategories> {
                   TextSpan(
                     text: ' ${widget.itemTypes}\n',
                     style: AppTextStyle.blackRegular14C12.copyWith(
-                      color: Color(0xff0004F9),
+                      color: const Color(0xff0004F9),
                     ),
                   ),
                 ],
               ),
             ),
-            CardDetails(),
+           const CardDetails(),
           ],
         ),
       ),

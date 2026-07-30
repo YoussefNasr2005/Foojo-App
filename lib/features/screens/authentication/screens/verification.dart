@@ -44,7 +44,7 @@ class _LoginScreenState extends State<Verification> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Mask(
+              const Mask(
                 title: 'Verification',
                 description: 'We have sent a code to your email',
               ),
@@ -73,7 +73,7 @@ class _LoginScreenState extends State<Verification> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: Colors.grey.shade800,
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(50),
                 topRight: Radius.circular(50),
               ),
@@ -88,7 +88,7 @@ class _LoginScreenState extends State<Verification> {
                         'Didn’t receive the code?',
                         style: AppTextStyle.whiteRegular14,
                       ),
-                      Spacer(),
+                      const Spacer(),
                       TextButton(
                         onPressed: () {},
                         child: Text(
@@ -124,13 +124,13 @@ class _LoginScreenState extends State<Verification> {
                         shape: MaterialPinShape.outlined,
                         cellSize: Size(70.w, 60.h),
                         borderRadius: BorderRadius.circular(8),
-                        fillColor: Color(0xffF0F5FA),
+                        fillColor: const Color(0xffF0F5FA),
                         errorColor: Colors.red,
                       ),
                     ),
                   ),
 
-                  Spacer(),
+                 const Spacer(),
                   AppButtons(
                     buttonText: 'Verify',
                     onPressed: () {

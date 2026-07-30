@@ -48,7 +48,7 @@ class TopFeatures extends StatelessWidget {
                   color: colorScheme.onSurface,
                 ),
               )
-            : SizedBox.shrink(),
+            : const SizedBox.shrink(),
         isThereLastIcon == true
             ? CustomIconButton(
                 type: BorderType.circle,
@@ -56,7 +56,7 @@ class TopFeatures extends StatelessWidget {
                 color: colorScheme.onSurface,
                 onPressed: () {},
               )
-            : SizedBox.shrink(),
+            : const SizedBox.shrink(),
       ],
     );
   }

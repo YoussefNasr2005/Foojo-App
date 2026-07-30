@@ -11,7 +11,7 @@ class CardDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.star, color: AppColors.primaryColor),
+        const Icon(Icons.star, color: AppColors.primaryColor),
         Text(
           '4.7',
           style: AppTextStyle.blackRegular14C12.copyWith(
@@ -20,7 +20,7 @@ class CardDetails extends StatelessWidget {
           ),
         ),
         SizedBox(width: 24.w),
-        Icon(Icons.delivery_dining, color: AppColors.primaryColor),
+        const Icon(Icons.delivery_dining, color: AppColors.primaryColor),
         Text(
           'Free',
           style: AppTextStyle.blackRegular14C12.copyWith(
@@ -28,7 +28,7 @@ class CardDetails extends StatelessWidget {
           ),
         ),
         SizedBox(width: 24.w),
-        Icon(Icons.access_time, color: AppColors.primaryColor),
+        const Icon(Icons.access_time, color: AppColors.primaryColor),
         Text(
           '20-30 min',
           style: AppTextStyle.blackRegular14C12.copyWith(

@@ -458,7 +458,7 @@ class AppThemes {
     progressIndicatorTheme: const ProgressIndicatorThemeData(
       color: AppColors.primaryColor,
     ),
-    tabBarTheme: TabBarThemeData(
+    tabBarTheme:const TabBarThemeData(
       labelColor: AppColors.primaryColor,
       unselectedLabelColor: _darkTextHint,
       indicatorColor: AppColors.primaryColor,

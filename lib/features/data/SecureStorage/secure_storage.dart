@@ -8,18 +8,6 @@ class SecureStorage {
   static const String _passwordKey = 'password';
   static const String _nameKey = 'name';
 
-  // static Future<void> saveToken(String token) async {
-  //   await _storage.write(key: _tokenKey, value: token);
-  // }
-
-  // static Future<String?> getToken() async {
-  //   return await _storage.read(key: _tokenKey);
-  // }
-
-  // static Future<void> deleteToken() async {
-  //   await _storage.delete(key: _tokenKey);
-  // }
-
   static Future<void> saveUser({
     required String name,
     required String email,
@@ -48,4 +36,22 @@ class SecureStorage {
     await _storage.delete(key: _passwordKey);
     // await _storage.delete(key: _tokenKey);
   }
+
+  static Future<UserModel?> getUserModel() async {
+    final name = await getName();
+    final email = await getEmail();
+    final password = await getPassword();
+
+    if (name == null || email == null || password == null) return null;
+
+    return UserModel(name: name, email: email, pass: password);
+  }
+}
+
+class UserModel {
+  final String name;
+  final String email;
+  final String pass;
+
+  UserModel({required this.name, required this.email, required this.pass});
 }

@@ -35,12 +35,16 @@ class _MealsHomeState extends State<MealsHome> {
           side: BorderSide(color: AppColors.primaryColor, width: 3),
         ),
         onPressed: () async {
+          final router = GoRouter.of(context);
+          final messanger = ScaffoldMessenger.of(context);
           final meals = await dbhelper.getMeals();
 
+          if (!mounted) return;
+
           if (meals.length < maxMeals) {
-            GoRouter.of(context).pushNamed(AppRoutes.addMeal);
+            router.pushNamed(AppRoutes.addMeal);
           } else {
-            ScaffoldMessenger.of(context).showSnackBar(
+            messanger.showSnackBar(
               SnackBar(
                 content: Text(
                   'You’ve reached the maximum number of meals ($maxMeals).',
@@ -73,10 +77,10 @@ class _MealsHomeState extends State<MealsHome> {
                     height: 150.h,
                     width: 200.w,
                     decoration: BoxDecoration(
-                      color: Colors.orange.withOpacity(0.09),
+                      color: Colors.orange.withValues(alpha: 0.09),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    padding: EdgeInsets.all(8),
+                    padding: const EdgeInsets.all(8),
                     child: Text(
                       'Welcome Add A New Recipe',
                       style: AppTextStyle.whiteSemiBold32.copyWith(),
@@ -97,7 +101,7 @@ class _MealsHomeState extends State<MealsHome> {
                       onPressed: () => GoRouter.of(
                         context,
                       ).pushReplacementNamed(AppRoutes.homeScreen),
-                      icon: Icon(Icons.arrow_back, color: Colors.white),
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
                     ),
                   ),
                 ),
@@ -105,14 +109,14 @@ class _MealsHomeState extends State<MealsHome> {
             ),
             SizedBox(height: 70.h),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 25),
+              padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Column(
                 children: [
                   FutureBuilder(
                     future: mealsFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return CircularProgressIndicator(
+                        return const CircularProgressIndicator(
                           color: AppColors.primaryColor,
                         );
                       }
@@ -141,7 +145,7 @@ class _MealsHomeState extends State<MealsHome> {
                           children: [
                             GridView.builder(
                               shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
+                              physics: const NeverScrollableScrollPhysics(),
                               itemCount: meals.length,
                               gridDelegate:
                                   SliverGridDelegateWithFixedCrossAxisCount(

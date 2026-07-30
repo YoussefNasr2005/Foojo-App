@@ -44,7 +44,7 @@ class FoodItemWidget extends StatelessWidget {
                         color: Colors.red,
                         size: 40,
                       ),
-                      placeholder: (context, url) => Center(
+                      placeholder: (context, url) => const Center(
                         child: CircularProgressIndicator(
                           color: AppColors.primaryColor,
                           strokeWidth: 2,
